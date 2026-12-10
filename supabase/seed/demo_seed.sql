@@ -16,7 +16,7 @@ declare
   v_resp uuid;
 begin
   select id into v_a from auth.users where lower(email) = lower('PARTNER_A_EMAIL@example.com');
-  select id into v_b from auth.users where lower(email) = lower('ALEYHA_EMAIL@example.com');
+  select id into v_b from auth.users where lower(email) = lower('PARTNER_B_EMAIL@example.com');
   if v_a is null or v_b is null then
     raise exception 'Register both accounts in the app first, then put their emails in this script.';
   end if;
@@ -31,7 +31,7 @@ begin
     true);
   select code into v_code from public.create_invitation(v_case, null, 7);
 
-  -- Aleyha accepts and responds
+  -- Alex accepts and responds
   perform set_config('request.jwt.claims', json_build_object('sub', v_b, 'role', 'authenticated')::text, true);
   perform public.accept_invitation(v_code);
   insert into public.statements (case_id, author_id, kind, body, sections, status)
