@@ -9,7 +9,7 @@ const now = new Date(Date.UTC(2026, 11, 2))
 
 function part(user_id: string, role: 'creator' | 'partner', extra: Partial<Participant> = {}): Participant {
   return { user_id, role, joined_at: T(role === 'creator' ? 0 : 3), left_at: null, ready_for_finals: false,
-    profiles: { id: user_id, display_name: role === 'creator' ? 'Arman' : 'Aleyha', avatar_path: null }, ...extra }
+    profiles: { id: user_id, display_name: role === 'creator' ? 'Sam' : 'Alex', avatar_path: null }, ...extra }
 }
 
 function base(): CaseBundle {
