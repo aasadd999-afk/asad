@@ -10,8 +10,8 @@ import type { TimelineStep } from '../lib/caseState'
 const DEMO_STEPS: TimelineStep[] = [
   { key: 'a', label: 'Case Created', status: 'done', detail: 'Opened by you' },
   { key: 'b', label: 'Initial Statement Submitted', status: 'done' },
-  { key: 'c', label: 'Invitation Accepted', status: 'done', detail: 'Aleyha joined' },
-  { key: 'd', label: 'Partner Response Submitted', status: 'done', detail: "Aleyha's response" },
+  { key: 'c', label: 'Invitation Accepted', status: 'done', detail: 'Your partner joined' },
+  { key: 'd', label: 'Partner Response Submitted', status: 'done', detail: "Your partner's response" },
   { key: 'e', label: 'Discussion', status: 'current' },
   { key: 'f', label: 'Final Statements', status: 'pending' },
   { key: 'g', label: 'Mutual Settlement', status: 'pending' },
@@ -66,7 +66,7 @@ export default function Landing() {
               <div>
                 <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-brass">Case file · Example</p>
                 <p className="mt-1 font-serif text-xl">The weekend plans</p>
-                <p className="text-xs text-muted">Time and attention · You & Aleyha</p>
+                <p className="text-xs text-muted">Time and attention · Two partners</p>
               </div>
               <span className="rounded-full bg-slate-soft px-2.5 py-1 text-xs font-medium text-slate">Discussion</span>
             </div>
