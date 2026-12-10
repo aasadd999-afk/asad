@@ -1,0 +1,66 @@
+@import "@fontsource-variable/fraunces";
+@import "@fontsource-variable/inter";
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Fraunces Variable", ui-serif, Georgia, serif;
+
+  --color-paper: #f6f4ef;
+  --color-paper-deep: #eeeae1;
+  --color-surface: #ffffff;
+  --color-ink: #1c2330;
+  --color-ink-soft: #3a4352;
+  --color-muted: #6a7280;
+  --color-line: #e3ded3;
+  --color-line-strong: #cfc8b9;
+  --color-brass: #94723f;
+  --color-brass-deep: #775a2f;
+  --color-brass-soft: #f2ebdd;
+  --color-sage: #4f6f60;
+  --color-sage-soft: #e6eee9;
+  --color-clay: #a65a40;
+  --color-clay-soft: #f6e7e1;
+  --color-slate: #405a78;
+  --color-slate-soft: #e5ebf2;
+
+  --animate-rise: rise 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-fade: fade 0.3s ease-out both;
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+}
+
+@layer base {
+  html { -webkit-tap-highlight-color: transparent; }
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+  h1, h2, h3 { @apply font-serif tracking-tight; font-optical-sizing: auto; }
+  ::selection { background: var(--color-brass-soft); }
+  :focus-visible { outline: 2px solid var(--color-brass); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+}
+
+@utility paper-grain {
+  background-image: radial-gradient(rgba(28,35,48,0.035) 1px, transparent 1px);
+  background-size: 3px 3px;
+}
+
+@utility safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+@utility prose-statement {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.7;
+}
