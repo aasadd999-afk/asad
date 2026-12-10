@@ -47,8 +47,8 @@ test('two partners complete a full case; an outsider is kept out', async ({ brow
   await expect(A.page).toHaveURL(/\/login\?next=/)
 
   // ---------------------------------------------------------------- registration
-  await register(A.page, 'Arman', 'arman@example.com')
-  await expect(A.page.getByRole('heading', { level: 1 })).toContainText('Arman')
+  await register(A.page, 'Sam', 'sam@example.com')
+  await expect(A.page.getByRole('heading', { level: 1 })).toContainText('Sam')
   await register(C.page, 'Outsider', 'outsider@example.com')
   await expect(C.page.getByRole('heading', { level: 1 })).toContainText('Outsider')
 
@@ -83,8 +83,8 @@ test('two partners complete a full case; an outsider is kept out', async ({ brow
   await B.page.goto(`/invite/${code}`)
   await expect(B.page).toHaveURL(/\/login\?next=/)
   await B.page.getByRole('link', { name: 'Create an account' }).click()
-  await register(B.page, 'Aleyha', 'aleyha@example.com', `?next=${encodeURIComponent(`/invite/${code}`)}`)
-  await expect(B.page.getByRole('heading', { name: 'Arman invited you to a case' })).toBeVisible()
+  await register(B.page, 'Alex', 'alex@example.com', `?next=${encodeURIComponent(`/invite/${code}`)}`)
+  await expect(B.page.getByRole('heading', { name: 'Sam invited you to a case' })).toBeVisible()
   await B.page.screenshot({ path: `${SHOTS}/04-invite-mobile.png`, fullPage: true })
   await B.page.getByRole('button', { name: 'Accept & join' }).click()
   await expect(B.page).toHaveURL(new RegExp(`${caseUrl}$`))
@@ -103,7 +103,7 @@ test('two partners complete a full case; an outsider is kept out', async ({ brow
   await expect(B.page.getByText(/Draft saved/)).toBeVisible()
 
   await A.page.goto(`${caseUrl}/discussion`)
-  await expect(A.page.getByText(/Waiting for Aleyha to submit their response/)).toBeVisible()
+  await expect(A.page.getByText(/Waiting for Alex to submit their response/)).toBeVisible()
   await expect(A.page.getByText('I was held up at work')).toHaveCount(0)
 
   await B.page.getByRole('button', { name: 'Submit response' }).click()
@@ -112,9 +112,9 @@ test('two partners complete a full case; an outsider is kept out', async ({ brow
 
   // ---------------------------------------------------------------- notifications + replies
   await A.page.goto('/notifications')
-  await expect(A.page.getByText('Aleyha submitted their response')).toBeVisible()
-  await expect(A.page.getByText('Aleyha accepted your invitation')).toBeVisible()
-  await A.page.getByText('Aleyha submitted their response').click()
+  await expect(A.page.getByText('Alex submitted their response')).toBeVisible()
+  await expect(A.page.getByText('Alex accepted your invitation')).toBeVisible()
+  await A.page.getByText('Alex submitted their response').click()
   await expect(A.page).toHaveURL(new RegExp(`${caseUrl}/discussion$`))
   const responseCard = A.page.locator('article').filter({ hasText: 'Partner response' })
   await responseCard.getByRole('button', { name: 'Respond to this statement' }).click()
@@ -129,7 +129,7 @@ test('two partners complete a full case; an outsider is kept out', async ({ brow
   await bCard.getByRole('button', { name: 'Reply', exact: true }).click()
   await bCard.getByLabel('Your reply').fill('Yes, and I am sorry I did not. My phone was in a meeting room.')
   await bCard.getByRole('button', { name: 'Post' }).click()
-  await expect(bCard.getByText(/replying to Arman/)).toBeVisible()
+  await expect(bCard.getByText(/replying to Sam/)).toBeVisible()
   await B.page.screenshot({ path: `${SHOTS}/05-discussion-mobile.png`, fullPage: true })
 
   // further statement by A
@@ -172,7 +172,7 @@ test('two partners complete a full case; an outsider is kept out', async ({ brow
   await A.page.getByLabel('What I am willing to do differently').fill('Ask before assuming.')
   await A.page.getByRole('button', { name: 'Submit final statement' }).click()
   await dialog(A.page).getByRole('button', { name: 'Submit', exact: true }).click()
-  await expect(A.page.getByText('Aleyha has not submitted their final statement yet.', { exact: false })).toBeVisible()
+  await expect(A.page.getByText('Alex has not submitted their final statement yet.', { exact: false })).toBeVisible()
 
   await B.page.goto(`${caseUrl}/final`)
   await expect(B.page.getByText(/Hidden until you submit yours/)).toBeVisible()
@@ -197,7 +197,7 @@ test('two partners complete a full case; an outsider is kept out', async ({ brow
   await expect(A.page.getByText('Your proposal')).toBeVisible()
 
   await B.page.goto(`${caseUrl}/settlement`)
-  await expect(B.page.getByText('Proposal from Arman')).toBeVisible()
+  await expect(B.page.getByText('Proposal from Sam')).toBeVisible()
   await B.page.getByLabel('Your note').fill('I would rather keep trying.')
   await B.page.getByRole('button', { name: 'Decline' }).click()
   await dialog(B.page).getByRole('button', { name: 'Decline' }).click()
@@ -208,7 +208,7 @@ test('two partners complete a full case; an outsider is kept out', async ({ brow
   await B.page.screenshot({ path: `${SHOTS}/08-settlement-mobile.png`, fullPage: true })
 
   await A.page.reload()
-  await expect(A.page.getByText('Proposal from Aleyha')).toBeVisible()
+  await expect(A.page.getByText('Proposal from Alex')).toBeVisible()
   await A.page.getByRole('button', { name: 'Accept', exact: true }).click()
   await dialog(A.page).getByRole('button', { name: 'Yes, I accept' }).click()
   await expect(A.page.getByText('Mutually accepted').first()).toBeVisible()
@@ -228,7 +228,7 @@ test('two partners complete a full case; an outsider is kept out', async ({ brow
 
   // ---------------------------------------------------------------- password reset & logout & login
   await A.page.goto('/forgot-password')
-  await A.page.getByLabel('Email').fill('arman@example.com')
+  await A.page.getByLabel('Email').fill('sam@example.com')
   await A.page.getByRole('button', { name: 'Send reset link' }).click()
   await expect(A.page.getByText('Check your email')).toBeVisible()
   await A.page.goto('/reset-password')
@@ -236,7 +236,7 @@ test('two partners complete a full case; an outsider is kept out', async ({ brow
   await A.page.getByLabel('Confirm new password').fill('Moonlight2027')
   await A.page.getByRole('button', { name: 'Update password' }).click()
   await expect(A.page.getByText('Your password was updated')).toBeVisible()
-  await A.page.getByLabel('Email').fill('arman@example.com')
+  await A.page.getByLabel('Email').fill('sam@example.com')
   await A.page.getByLabel('Password').fill(PW)
   await A.page.getByRole('button', { name: 'Sign in' }).click()
   await expect(A.page.getByText('That email and password combination was not recognised.')).toBeVisible()
