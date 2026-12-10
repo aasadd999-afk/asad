@@ -17,7 +17,7 @@ Date: 10 December 2026 · All results below come from tests that were actually r
 
 The real migration file (`supabase/migrations/…sql`) is applied to a local PostgreSQL 16 database, together with a tiny stand-in for the parts of Supabase it depends on (`auth.users`, `auth.uid()`, `storage.objects`). Each test then acts **as a specific signed-in user** (`role authenticated` + their user id), so PostgreSQL's Row Level Security decides what they can see and do — exactly as on Supabase.
 
-Users: **A** (creates the case), **B** (Aleyha, invited partner), **C** (unrelated outsider), plus extra users for edge cases.
+Users: **A** (creates the case), **B** (Alex, invited partner), **C** (unrelated outsider), plus extra users for edge cases.
 
 Verified (each is a separate assertion):
 - Anonymous visitors cannot read any table or call any function.
@@ -44,7 +44,7 @@ Verified (each is a separate assertion):
 
 ## How the end-to-end test works
 
-Playwright drives Google Chrome with **three separate browser sessions** (Arman on a desktop screen, Aleyha on a 390×844 phone screen, and an outsider). The built app talks to a **local test backend** (`tests/e2e/local-supabase.mjs`) that implements the Supabase web API used by the app (sign-up/sign-in, data queries, functions, private file storage) on top of the same local PostgreSQL + real migration, so all security rules are enforced by the database.
+Playwright drives Google Chrome with **three separate browser sessions** (Sam on a desktop screen, Alex on a 390×844 phone screen, and an outsider). The built app talks to a **local test backend** (`tests/e2e/local-supabase.mjs`) that implements the Supabase web API used by the app (sign-up/sign-in, data queries, functions, private file storage) on top of the same local PostgreSQL + real migration, so all security rules are enforced by the database.
 
 Flow covered in one continuous test:
 landing page → form validation errors → protected page redirects to sign-in → registration ×3 → create case as draft → submit → create invitation code → outsider's wrong code and direct case URL are refused → partner opens link, registers, accepts → code cannot be reused → partner saves a private draft response (creator cannot see it) → submits → creator sees notifications → question reply → threaded reply → further statement → evidence: `.exe` rejected, consent required, image uploaded and visible to the other person through a private signed link → final statements locked → both mark ready → finals written independently (partner's hidden until own submitted) → final hearing → settlement proposed → declined with a note → new proposal → accepted → "Mutually accepted" and timeline updated → dashboard shows Completed → forgot-password → set new password → old password rejected, new one works → sign out → outsider deletes account and can no longer sign in → **no horizontal scrolling on 7 phone-sized pages** → **no browser console errors throughout**.

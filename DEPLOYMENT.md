@@ -113,7 +113,7 @@ Database changes would come as a **new** SQL file to run once in the SQL Editor;
 
 ## Optional: demo content
 
-`supabase/seed/demo_seed.sql` creates one clearly-labelled **[DEMO]** case between two accounts you have already registered (for example yours and Aleyha's). Put the two email addresses in the file, then run it in the SQL Editor. Leaving the case in the app deletes it.
+`supabase/seed/demo_seed.sql` creates one clearly-labelled **[DEMO]** case between two accounts you have already registered (for example yours and your partner's). Put the two email addresses in the file, then run it in the SQL Editor. Leaving the case in the app deletes it.
 
 ## Reviewing abuse reports
 
