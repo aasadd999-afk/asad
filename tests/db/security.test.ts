@@ -68,8 +68,8 @@ describe.skipIf(!enabled)('Relationship Court database security', () => {
     await pool.query(
       readFileSync(resolve(ROOT, 'supabase/migrations/20261210000000_relationship_court.sql'), 'utf8'),
     )
-    A = await signUp('arman@example.com', 'Arman')
-    B = await signUp('aleyha@example.com', 'Aleyha')
+    A = await signUp('sam@example.com', 'Sam')
+    B = await signUp('alex@example.com', 'Alex')
     C = await signUp('outsider@example.com', 'Outsider')
   })
 
@@ -82,7 +82,7 @@ describe.skipIf(!enabled)('Relationship Court database security', () => {
   // ---------------------------------------------------------------- auth/profile
   it('creates a profile for each new account', async () => {
     const rows = await sys(`select display_name from public.profiles order by display_name`)
-    expect(rows.map((r) => r.display_name)).toEqual(['Aleyha', 'Arman', 'Outsider'])
+    expect(rows.map((r) => r.display_name)).toEqual(['Alex', 'Outsider', 'Sam'])
   })
 
   it('anonymous visitors cannot read any private table or call functions', async () => {
@@ -106,7 +106,7 @@ describe.skipIf(!enabled)('Relationship Court database security', () => {
   it('a user cannot edit someone else\'s profile', async () => {
     await as(C, `update public.profiles set display_name = 'hacked' where id = $1`, [A])
     const [p] = await sys(`select display_name from public.profiles where id = $1`, [A])
-    expect(p.display_name).toBe('Arman')
+    expect(p.display_name).toBe('Sam')
     await expect(as(C, `update public.profiles set id = $1 where id = $2`, [A, C])).rejects.toThrow(
       /permission denied/,
     )
@@ -197,7 +197,7 @@ describe.skipIf(!enabled)('Relationship Court database security', () => {
 
   it('the invited partner can preview (no statement content) and accept; creator is notified', async () => {
     const [preview] = await as(B, `select * from public.get_invitation($1)`, [code.toLowerCase()])
-    expect(preview.inviter_name).toBe('Arman')
+    expect(preview.inviter_name).toBe('Sam')
     expect(preview.case_title).toBe('The missed dinner')
     expect(preview.status).toBe('pending')
     expect(Object.keys(preview)).not.toContain('body')
@@ -205,7 +205,7 @@ describe.skipIf(!enabled)('Relationship Court database security', () => {
     const [acc] = await as(B, `select public.accept_invitation($1) as case_id`, [code])
     expect(acc.case_id).toBe(caseId)
     const notes = await as(A, `select title from public.notifications`)
-    expect(notes.map((n) => n.title)).toContain('Aleyha accepted your invitation')
+    expect(notes.map((n) => n.title)).toContain('Alex accepted your invitation')
     expect(await as(B, `select id from public.cases`)).toHaveLength(1)
   })
 
@@ -221,7 +221,7 @@ describe.skipIf(!enabled)('Relationship Court database security', () => {
 
   it('participants can now see each other\'s names, outsider still cannot', async () => {
     const forB = await as(B, `select display_name from public.profiles order by display_name`)
-    expect(forB.map((r) => r.display_name)).toEqual(['Aleyha', 'Arman'])
+    expect(forB.map((r) => r.display_name)).toEqual(['Alex', 'Sam'])
     const forC = await as(C, `select display_name from public.profiles`)
     expect(forC.map((r) => r.display_name)).toEqual(['Outsider'])
   })
@@ -239,7 +239,7 @@ describe.skipIf(!enabled)('Relationship Court database security', () => {
     await as(B, `update public.statements set status = 'submitted' where id = $1`, [responseId])
     expect(await as(A, `select id from public.statements where id = $1`, [responseId])).toHaveLength(1)
     const notes = await as(A, `select title from public.notifications`)
-    expect(notes.map((n) => n.title)).toContain('Aleyha submitted their response')
+    expect(notes.map((n) => n.title)).toContain('Alex submitted their response')
   })
 
   it('rejects unknown statement sections', async () => {
@@ -263,7 +263,7 @@ describe.skipIf(!enabled)('Relationship Court database security', () => {
       [caseId, responseId, A],
     )
     const notes = await as(B, `select title from public.notifications`)
-    expect(notes.map((n) => n.title)).toContain('Arman asked a question')
+    expect(notes.map((n) => n.title)).toContain('Sam asked a question')
     await expect(as(A, `update public.replies set body = 'changed' where id = $1`, [rep.id])).rejects.toThrow(
       /permission denied/,
     )
@@ -452,7 +452,7 @@ describe.skipIf(!enabled)('Relationship Court database security', () => {
     await as(C, `select public.revoke_invitation($1)`, [inv2.invitation_id])
     await expect(as(A, `select public.accept_invitation($1)`, [inv2.code])).rejects.toThrow(/no longer active/)
 
-    const [inv3] = await as(C, `select * from public.create_invitation($1, 'Aleyha@Example.com', 7)`, [cid.id])
+    const [inv3] = await as(C, `select * from public.create_invitation($1, 'Alex@Example.com', 7)`, [cid.id])
     const pending = await as(B, `select * from public.my_pending_invitations()`)
     expect(pending.map((p) => p.case_title)).toContain('Second case')
     expect(await as(A, `select * from public.my_pending_invitations()`)).toHaveLength(0)
@@ -483,7 +483,7 @@ describe.skipIf(!enabled)('Relationship Court database security', () => {
     expect(await as(B, `select id from public.statements where case_id=$1`, [caseId])).toHaveLength(0)
     expect(await as(B, `select name from storage.objects where bucket_id='evidence'`)).toHaveLength(0)
     const an = await as(A, `select title from public.notifications`)
-    expect(an.map((n) => n.title)).toContain('Aleyha has left the case')
+    expect(an.map((n) => n.title)).toContain('Alex has left the case')
     // A can still read B's past statements
     expect(await as(A, `select id from public.statements where author_id=$1`, [B])).not.toHaveLength(0)
 
